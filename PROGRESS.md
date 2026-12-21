@@ -1,6 +1,6 @@
 # AskNexa AI progress
 
-**Phase 1 approved and locally verified. Phase 2 awaits separate approval.**
+**Phase 1 verified locally and on GitHub. Phase 2 awaits separate approval.**
 
 ## Phase 0 · Planning
 
@@ -20,7 +20,7 @@ Reviewed the README, requirements and five Stitch HTML files. See [roadmap](PLAN
 - Four Pytest cases passed, covering readiness, simulated database loss with safe errors and two wrong-database guards. Python dependency checks passed.
 - Clean npm install and production build passed. Browser checks at 320px and 1280px verified keyboard retry, simulated outage, recovery and no horizontal overflow.
 - All five original HTML checksums matched. Git ignored local settings, cluster files and dependencies.
-- Hosted results are tracked in [GitHub Actions](https://github.com/Malhar1412/AskNexa-Agent/actions). Verify the relevant commit before treating hosted checks as passed.
+- [GitHub Actions run 50869961606](https://github.com/Malhar1412/AskNexa-Agent/actions/runs/50869961606) passed for commit 4523721. The frontend build and backend migration and Pytest checks succeeded on clean runners.
 
 ## Next checkpoint
 
