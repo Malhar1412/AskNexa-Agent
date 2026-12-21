@@ -1,0 +1,43 @@
+name: Foundation checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TEST_MIGRATION_URL: postgresql+psycopg:///asknexa_test
+      TEST_DATABASE_URL: postgresql+psycopg:///asknexa_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Prepare isolated runner database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-16-pgvector
+          sudo pg_ctlcluster 16 main start || sudo pg_ctlcluster 16 main status
+          sudo -u postgres createuser "$(whoami)"
+          sudo -u postgres createdb -O "$(whoami)" asknexa_test
+          sudo -u postgres psql -d asknexa_test -v ON_ERROR_STOP=1 -c "CREATE EXTENSION vector"
+      - run: python -m pip install -r requirements.txt
+      - run: alembic -x target=test upgrade head
+      - run: python -m pytest -q
